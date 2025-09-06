@@ -9,19 +9,28 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+# import packages
+import os
 
+from environs import Env
 from pathlib import Path
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+
+#load environment variables from .env file
+env = Env()
+env_file = os.path.join(BASE_DIR, '.env')
+if os.path.exists(env_file):
+    env.read_env(env_file)
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-@@#w-yeh#0q=hrl=*rv#b40259!y&b*qj=blv=kb&oy@6ex1h9'
-
+SECRET_KEY = env.str('SECRET_KEY', default='django-insecure-local-development-key-change-in-production')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
